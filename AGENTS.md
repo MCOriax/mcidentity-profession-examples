@@ -1,0 +1,64 @@
+---
+name: Agent Entry File
+description: Entry point for AI agents working in the mcidentity-profession-examples repository. Summarizes the repository and links to detailed docs in .agents/.
+tags:
+  - agents/entry
+updated: 2026-12-23
+---
+
+# Agent Entry File
+
+> [!info] Audience
+> This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
+
+`mcidentity-profession-examples` builds MCIdentityProfessionExamples, an add-on that gives the MCIdentity core plugin 21 ready-made professions on SpigotMC, PaperMC and Folia from one universal jar. It holds profession files and one plugin class, and stores nothing.
+
+## Tech Stack
+
+- Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
+- Shared build logic from `io.github.mcengine.build-logic` 0.3.0 (`build.gradle`)
+- Version 0.0.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+
+## Repository Map
+
+| Path | Purpose |
+|------|---------|
+| `bukkit/` | The plugin class and its tests. Published. |
+| `platforms/engine/` | `plugin.yml`, `config.yml`, `professions/*.yml` and the only distributed jar. No Java. |
+| `.github/workflows/` | `publish.yml` and `release.yml`. |
+| `wiki/` | Human documentation and release logs. |
+
+## Key Boundaries
+
+- Reading, storing and rewarding professions belongs to the core. This repository only brings files. See [Repository Rules](.agents/architecture/repository-rules.md).
+- Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
+
+## External Integrations
+
+- MCIdentity core, hard dependency (6.1.0 or newer): `MCIdentityPlugin#registerProfessions` reads the files. See [Core Contract](.agents/architecture/core-contract.md).
+- MCMultiverse and MCRealm, soft dependencies for load order only.
+
+## Documentation
+
+- [Repository Rules](.agents/architecture/repository-rules.md): standing rules, build and CI facts
+- [Core Contract](.agents/architecture/core-contract.md): what the add-on hands to MCIdentity
+
+## Skills
+
+- [Build and Test](.agents/skills/build-and-test/SKILL.md): before every commit that changes code or a profession
+- [Add an Example Profession](.agents/skills/add-profession/SKILL.md): a new or changed profession file
+- [Publish a Release](.agents/skills/publish-release/SKILL.md): ship an approved version
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
+
+## State and History
+
+- [Project Status](.agents/state/project-status.md): current state of the repository
+- [Open Work](.agents/state/open-work.md): in-progress and planned work
+- [Known Issues](.agents/state/known-issues.md): known bugs and limitations
+- [History Index](.agents/history/history-index.md): chronological record of changes
+- [Decisions Index](.agents/decisions/decisions-index.md): significant technical decisions
+
+## Working Rules
+
+- Before starting a task, read Project Status and Open Work.
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
