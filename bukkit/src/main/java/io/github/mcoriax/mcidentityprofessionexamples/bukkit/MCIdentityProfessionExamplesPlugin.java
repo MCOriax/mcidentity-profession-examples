@@ -1,54 +1,18 @@
 package io.github.mcoriax.mcidentityprofessionexamples.bukkit;
 
-import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.File;
-import java.util.List;
-
 /**
- * Gives MCIdentity 21 ready-made professions. The files live in this plugin's
- * data folder, where the server owner can edit them; MCIdentity does the rest.
+ * The class the server loads. It only hands the server's calls to
+ * {@link MCIdentityProfessionExamplesLifecycle}. This add-on has no API of its own.
  */
 public final class MCIdentityProfessionExamplesPlugin extends JavaPlugin {
 
-    /** The profession files in the jar, without their extension. */
-    static final List<String> PROFESSIONS = List.of(
-        "acrobat", "archaeologist", "archer", "builder", "chef", "crafter", "enchanter",
-        "engineer", "explorer", "farmer", "fighter", "fisher", "gatherer", "guard",
-        "lumberjack", "mariner", "merchant", "miner", "supporter", "tamer", "tanker");
+    private MCIdentityProfessionExamplesLifecycle lifecycle;
 
     @Override
     public void onEnable() {
-        // A disabled plugin writes config.yml, which holds the switch, and nothing else.
-        saveDefaultConfig();
-        if (!getConfig().getBoolean("enable", false)) {
-            stop("Plugin is disabled in config.yml. No data files were generated.");
-            return;
-        }
-        // Null when MCIdentity is disabled, and on MCIdentity older than 7.0.0.
-        MCIdentityProvider identity = getServer().getServicesManager().load(MCIdentityProvider.class);
-        if (identity == null) {
-            stop("MCIdentity 7.0.0 or newer is required, with enable set to true in its config.yml.");
-            return;
-        }
-        identity.registerProfessions(professionsFolder());
-    }
-
-    /**
-     * Finds the folder of profession files. The examples are written only when
-     * the folder does not exist, so a file the owner deleted stays deleted.
-     */
-    private File professionsFolder() {
-        File folder = new File(getDataFolder(), "professions");
-        if (!folder.exists()) {
-            PROFESSIONS.forEach(name -> saveResource("professions/" + name + ".yml", false));
-        }
-        return folder;
-    }
-
-    private void stop(String reason) {
-        getLogger().warning(reason + " Disabling...");
-        getServer().getPluginManager().disablePlugin(this);
+        lifecycle = new MCIdentityProfessionExamplesLifecycle(this);
+        lifecycle.start();
     }
 }

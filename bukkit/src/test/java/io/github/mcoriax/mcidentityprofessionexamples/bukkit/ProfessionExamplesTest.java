@@ -47,7 +47,7 @@ class ProfessionExamplesTest {
         List<String> files = Arrays.stream(new File(RESOURCES, "professions").list())
             .map(name -> name.replace(".yml", "")).sorted().toList();
 
-        assertEquals(files, MCIdentityProfessionExamplesPlugin.PROFESSIONS);
+        assertEquals(files, MCIdentityProfessionExamplesLifecycle.PROFESSIONS);
     }
 
     @Test
@@ -56,7 +56,7 @@ class ProfessionExamplesTest {
         for (Field constant : ExpAction.class.getFields()) {
             known.add((String) constant.get(null));
         }
-        for (String name : MCIdentityProfessionExamplesPlugin.PROFESSIONS) {
+        for (String name : MCIdentityProfessionExamplesLifecycle.PROFESSIONS) {
             YamlConfiguration profession = resource("professions/" + name + ".yml");
 
             assertEquals(name, profession.getString("system_code"));
