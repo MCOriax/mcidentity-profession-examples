@@ -9,7 +9,7 @@ use them as they are, edit them, or copy one as the start of your own.
 
 ## Quick start
 
-1. Put MCLibs, MCIdentity 6.1.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
+1. Put MCLibs, MCIdentity 7.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
    into `plugins/`, and start the server once.
 2. Set `enable: true` in `plugins/MCIdentityProfessionExamples/config.yml`, and in
    MCIdentity's own `config.yml`.

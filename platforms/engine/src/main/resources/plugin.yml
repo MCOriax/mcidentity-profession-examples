@@ -6,7 +6,7 @@ folia-supported: true
 author: MCOriax
 description: 21 ready-made professions for MCIdentity on SpigotMC, PaperMC, and Folia
 
-# MCIdentity reads and stores the professions. It must be 6.1.0 or newer: on an older
+# MCIdentity reads and stores the professions. It must be 7.0.0 or newer: on an older
 # one this plugin disables itself.
 depend:
   - MCIdentity

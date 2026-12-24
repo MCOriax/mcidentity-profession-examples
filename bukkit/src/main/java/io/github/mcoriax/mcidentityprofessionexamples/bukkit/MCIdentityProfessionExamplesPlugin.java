@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentityprofessionexamples.bukkit;
 
-import io.github.mcoriax.mcidentity.bukkit.MCIdentityPlugin;
+import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -26,18 +26,13 @@ public final class MCIdentityProfessionExamplesPlugin extends JavaPlugin {
             stop("Plugin is disabled in config.yml. No data files were generated.");
             return;
         }
-        MCIdentityPlugin identity = getPlugin(MCIdentityPlugin.class);
-        if (!identity.isEnabled()) {
-            stop("MCIdentity is disabled. Set enable to true in its config.yml.");
+        // Null when MCIdentity is disabled, and on MCIdentity older than 7.0.0.
+        MCIdentityProvider identity = getServer().getServicesManager().load(MCIdentityProvider.class);
+        if (identity == null) {
+            stop("MCIdentity 7.0.0 or newer is required, with enable set to true in its config.yml.");
             return;
         }
-
-        File folder = professionsFolder();
-        try {
-            identity.registerProfessions(folder);
-        } catch (NoSuchMethodError e) {
-            stop("MCIdentity 6.1.0 or newer is required.");
-        }
+        identity.registerProfessions(professionsFolder());
     }
 
     /**
