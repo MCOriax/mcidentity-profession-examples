@@ -23,7 +23,7 @@ updated: 2026-12-24
 
 | Path | Purpose |
 |------|---------|
-| `bukkit/` | The plugin class and its tests. Published. Holds `plugin.yml`, `config.yml` and `professions/*.yml`, and builds the server jar. |
+| `bukkit/` | The plugin class and its tests. Published. Holds `plugin.yml` and `professions/*.yml`, and builds the server jar. |
 | `skills/` | Published skills for users of the add-on. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
