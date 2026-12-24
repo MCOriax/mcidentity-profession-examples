@@ -32,6 +32,7 @@ updated: 2026-12-24
 ## Key Boundaries
 
 - Reading, storing and rewarding professions belongs to the core. This repository only brings files, and reaches the core only through `MCIdentityProvider`. See [Repository Rules](.agents/architecture/repository-rules.md).
+- `MCIdentityProfessionExamplesPlugin` holds only what the server calls and hands it to `MCIdentityProfessionExamplesLifecycle`. This add-on has no API of its own.
 - Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
 
 ## External Integrations
