@@ -3,12 +3,12 @@ name: Repository Rules
 description: Standing rules for any change in this repository, with its build and CI facts.
 tags:
   - agents/domain
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Repository Rules
 
-- Only `bukkit` holds code, and only `platforms/engine` holds resources. No `api`, `common` or `tools` module exists, because the add-on offers no API, storage or AI tool.
+- `bukkit` is the only module: it holds the code and the resources, and builds the server jar. No `api`, `common` or `tools` module exists, because the add-on offers no API, storage or AI tool.
 - The plugin never reads a profession file itself: [[core-contract]].
 - `plugin.yml` uses `${name}` and `${version}`, filled at build time. The plugin ships with `enable: false`.
 - `project-version` in `gradle.properties` is the only version carrier; `AGENTS.md` and [[project-status]] repeat it. `mcidentity-core-version` beside it is the core version compiled against.

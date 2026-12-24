@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class ProfessionExamplesTest {
 
-    private static final File RESOURCES = new File("../platforms/engine/src/main/resources");
+    private static final File RESOURCES = new File("src/main/resources");
 
     /** The keys of a profession file that are not EXP actions. */
     private static final Set<String> FIELDS =
