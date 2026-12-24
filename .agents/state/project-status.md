@@ -9,7 +9,7 @@ updated: 2026-12-24
 # Project Status
 
 > [!abstract] Snapshot
-> MCIdentityProfessionExamples is at version 0.1.0. It gives MCIdentity 21 professions. It has not been run on a live server.
+> MCIdentityProfessionExamples is at version 0.2.0. It gives MCIdentity 21 professions. It has not been run on a live server.
 
 ## Implemented Capabilities
 
@@ -26,7 +26,7 @@ updated: 2026-12-24
 
 ## Versions and Environment
 
-- `project-version` 0.1.0, compiled against MCIdentity 7.0.0: `gradle.properties`.
+- `project-version` 0.2.0, compiled against MCIdentity 7.0.0: `gradle.properties`.
 
 ## Last Change
 
