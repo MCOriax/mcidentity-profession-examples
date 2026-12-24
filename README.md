@@ -9,11 +9,18 @@ use them as they are, edit them, or copy one as the start of your own.
 
 ## Quick start
 
-1. Put MCLibs, MCIdentity 7.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
+1. Put MCLibs 0.5.0 or newer, MCIdentity 7.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
    into `plugins/`, and start the server once.
 2. Set `enable: true` in `plugins/MCIdentityProfessionExamples/config.yml`, and in
    MCIdentity's own `config.yml`.
 3. Restart. `/identity` lists the professions.
+
+## Version check
+
+`/mcidentityprofessionexamples version check`, or `/professionexamples version check`, compares the running version with the newest `v{version}` tag of
+[MCOriax/mcidentity-profession-examples](https://github.com/MCOriax/mcidentity-profession-examples) and tells you the result. The plugin does the same
+once after every server start, and writes the result to the server log. A `/reload` does not
+repeat it. The command needs `mcoriax.mcidentityprofessionexamples.command.version`, which operators have by default.
 
 ## Documentation
 

@@ -4,11 +4,14 @@ main: io.github.mcoriax.mcidentityprofessionexamples.bukkit.MCIdentityProfession
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
+website: https://github.com/MCOriax/mcidentity-profession-examples
 description: 21 ready-made professions for MCIdentity on SpigotMC, PaperMC, and Folia
 
-# MCIdentity reads and stores the professions. It must be 7.0.0 or newer: on an older
+# MCLibs holds the code MCEngine family plugins share. MCIdentity reads and stores
+# the professions. It must be 7.0.0 or newer: on an older
 # one this plugin disables itself.
 depend:
+  - MCLibs
   - MCIdentity
 
 # Optional: listed so that, when installed, they enable first, the load order every
@@ -16,3 +19,15 @@ depend:
 softdepend:
   - MCMultiverse
   - MCRealm
+
+commands:
+  mcidentityprofessionexamples:
+    description: Check for a newer version of MCIdentityProfessionExamples
+    usage: /mcidentityprofessionexamples version check
+    aliases: [professionexamples]
+    permission: mcoriax.mcidentityprofessionexamples.command.version
+
+permissions:
+  mcoriax.mcidentityprofessionexamples.command.version:
+    description: Check for a newer version with /mcidentityprofessionexamples version check
+    default: op

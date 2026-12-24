@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentityprofessionexamples.bukkit;
 
+import io.github.mcengine.mclibs.bukkit.version.PluginVersions;
 import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -42,6 +43,8 @@ final class MCIdentityProfessionExamplesLifecycle {
             return;
         }
         identity.registerProfessions(professionsFolder());
+        PluginVersions.enable(plugin, "mcidentityprofessionexamples",
+                "mcoriax.mcidentityprofessionexamples.command.version");
     }
 
     /**
