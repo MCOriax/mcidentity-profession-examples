@@ -25,6 +25,7 @@ updated: 2026-12-24
 |------|---------|
 | `bukkit/` | The plugin class and its tests. Published. |
 | `platforms/engine/` | `plugin.yml`, `config.yml`, `professions/*.yml` and the only distributed jar. No Java. |
+| `skills/` | Published skills for users of the add-on. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
 
@@ -45,10 +46,18 @@ updated: 2026-12-24
 
 ## Skills
 
+For changing this repository:
+
 - [Build and Test](.agents/skills/build-and-test/SKILL.md): before every commit that changes code or a profession
 - [Add an Example Profession](.agents/skills/add-profession/SKILL.md): a new or changed profession file
 - [Publish a Release](.agents/skills/publish-release/SKILL.md): ship an approved version
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
+
+For users of the add-on (published):
+
+- [Copy an Example Profession](skills/mcidentityprofessionexamples-copy-profession/SKILL.md): own profession from an example
+- [Change an Example Profession](skills/mcidentityprofessionexamples-change-profession/SKILL.md): edit, remove or restore one
+- [Ship Profession Files](skills/mcidentityprofessionexamples-ship-professions/SKILL.md): own add-on jar
 
 ## State and History
 

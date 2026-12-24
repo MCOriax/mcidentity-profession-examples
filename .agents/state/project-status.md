@@ -14,6 +14,7 @@ updated: 2026-12-24
 ## Implemented Capabilities
 
 - 21 profession files, registered with the core: complete, see [[core-contract]]
+- Three published skills under `skills/`: complete
 
 ## Build and Test Health
 

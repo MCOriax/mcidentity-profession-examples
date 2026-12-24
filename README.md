@@ -22,6 +22,11 @@ use them as they are, edit them, or copy one as the start of your own.
 - [Build from source](wiki/guides/building.md)
 - [Release notes](wiki/logs)
 
+## Skills
+
+Step by step guides that a person or an agent can follow on their own are in [`skills/`](skills):
+copy an example, change an example, and ship your own profession files in an add-on.
+
 ## Working with agents
 
 Agents start at [`AGENTS.md`](AGENTS.md).
