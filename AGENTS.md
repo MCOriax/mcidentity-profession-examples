@@ -16,7 +16,7 @@ updated: 2026-12-24
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
-- Shared build logic from `io.github.mcengine.build-logic` 0.3.0 (`build.gradle`)
+- Shared build logic from `io.github.mcengine.build-logic` 0.4.1 (`build.gradle`)
 - Version 0.2.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map

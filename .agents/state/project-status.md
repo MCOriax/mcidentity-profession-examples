@@ -26,8 +26,8 @@ updated: 2026-12-24
 
 ## Versions and Environment
 
-- `project-version` 0.2.0, compiled against MCIdentity 7.0.0: `gradle.properties`.
+- `project-version` 0.2.0, compiled against MCIdentity 7.1.0: `gradle.properties`.
 
 ## Last Change
 
-- [[2026-12-24-provider-api|Provider API]]
+- [[2026-12-24-minecraft-26-4|Minecraft 26.4]]
