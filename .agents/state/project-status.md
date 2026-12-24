@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the repository, with implemented capabilities, build and test health, and versions.
 tags:
   - agents/state
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Project Status
@@ -19,14 +19,14 @@ updated: 2026-12-23
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed | 2026-12-23 |
+| Build and tests | `./gradlew build` | passed | 2026-12-24 |
 
 `ProfessionExamplesTest` proves that the jar's files match the plugin's list, that each file is named after its `system_code`, and that every action key exists in the core.
 
 ## Versions and Environment
 
-- `project-version` 0.1.0, compiled against MCIdentity 6.1.0: `gradle.properties`.
+- `project-version` 0.1.0, compiled against MCIdentity 7.0.0: `gradle.properties`.
 
 ## Last Change
 
-- [[2026-12-23-example-professions|Example Professions]]
+- [[2026-12-24-provider-api|Provider API]]

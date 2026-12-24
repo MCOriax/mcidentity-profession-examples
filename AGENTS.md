@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in the mcidentity-profession-examples repository. Summarizes the repository and links to detailed docs in .agents/.
 tags:
   - agents/entry
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Agent Entry File
@@ -30,12 +30,12 @@ updated: 2026-12-23
 
 ## Key Boundaries
 
-- Reading, storing and rewarding professions belongs to the core. This repository only brings files. See [Repository Rules](.agents/architecture/repository-rules.md).
+- Reading, storing and rewarding professions belongs to the core. This repository only brings files, and reaches the core only through `MCIdentityProvider`. See [Repository Rules](.agents/architecture/repository-rules.md).
 - Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
 
 ## External Integrations
 
-- MCIdentity core, hard dependency (6.1.0 or newer): `MCIdentityPlugin#registerProfessions` reads the files. See [Core Contract](.agents/architecture/core-contract.md).
+- MCIdentity core, hard dependency (7.0.0 or newer): `MCIdentityProvider#registerProfessions`, taken from the services manager, reads the files. See [Core Contract](.agents/architecture/core-contract.md).
 - MCMultiverse and MCRealm, soft dependencies for load order only.
 
 ## Documentation
