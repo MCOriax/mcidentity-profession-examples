@@ -30,16 +30,10 @@ final class MCIdentityProfessionExamplesLifecycle {
 
     /** Starts the plugin. */
     void start() {
-        // A disabled plugin writes config.yml, which holds the switch, and nothing else.
-        plugin.saveDefaultConfig();
-        if (!plugin.getConfig().getBoolean("enable", false)) {
-            refuse("Plugin is disabled in config.yml. No data files were generated.");
-            return;
-        }
         // Null when MCIdentity is disabled, and on MCIdentity older than 7.0.0.
         MCIdentityProvider identity = plugin.getServer().getServicesManager().load(MCIdentityProvider.class);
         if (identity == null) {
-            refuse("MCIdentity 7.0.0 or newer is required, with enable set to true in its config.yml.");
+            refuse("MCIdentity 7.0.0 or newer is required.");
             return;
         }
         identity.registerProfessions(professionsFolder());

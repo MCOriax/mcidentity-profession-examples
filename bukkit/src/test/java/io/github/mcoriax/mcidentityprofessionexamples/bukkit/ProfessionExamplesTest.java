@@ -38,11 +38,6 @@ class ProfessionExamplesTest {
     }
 
     @Test
-    void thePluginShipsDisabled() {
-        assertEquals(Boolean.FALSE, resource("config.yml").get("enable"));
-    }
-
-    @Test
     void everyFileInTheJarIsWrittenToTheDataFolder() {
         List<String> files = Arrays.stream(new File(RESOURCES, "professions").list())
             .map(name -> name.replace(".yml", "")).sorted().toList();
