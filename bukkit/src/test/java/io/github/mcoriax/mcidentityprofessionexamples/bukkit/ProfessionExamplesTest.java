@@ -30,11 +30,11 @@ class ProfessionExamplesTest {
     }
 
     @Test
-    void descriptorNamesThePluginAndItsRequiredPlugin() {
+    void descriptorNamesThePluginAndItsRequiredPlugins() {
         YamlConfiguration descriptor = resource("plugin.yml");
 
         assertEquals(MCIdentityProfessionExamplesPlugin.class.getName(), descriptor.getString("main"));
-        assertEquals(List.of("MCIdentity"), descriptor.getStringList("depend"));
+        assertEquals(List.of("MCLibs", "MCIdentity"), descriptor.getStringList("depend"));
     }
 
     @Test
