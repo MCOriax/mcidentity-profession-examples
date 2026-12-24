@@ -16,15 +16,14 @@ updated: 2026-12-24
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
-- Shared build logic from `io.github.mcengine.build-logic` 0.4.1 (`build.gradle`)
+- Shared build logic from `io.github.mcengine.build-logic` 0.5.0 (`build.gradle`)
 - Version 0.4.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
 | Path | Purpose |
 |------|---------|
-| `bukkit/` | The plugin class and its tests. Published. |
-| `platforms/engine/` | `plugin.yml`, `config.yml`, `professions/*.yml` and the only distributed jar. No Java. |
+| `bukkit/` | The plugin class and its tests. Published. Holds `plugin.yml`, `config.yml` and `professions/*.yml`, and builds the server jar. |
 | `skills/` | Published skills for users of the add-on. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
