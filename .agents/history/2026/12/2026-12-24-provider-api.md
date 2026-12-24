@@ -27,3 +27,8 @@ The add-on works with MCIdentity 7.0.0, and its skills can be followed on their 
 
 - `registerProfessions` is called on `MCIdentityProvider` from the services manager: [[0002-reach-the-core-through-its-provider]].
 - Compiled against MCIdentity 7.0.0.
+
+### Task 2: docs/agent-skill
+
+- Three published skills under `skills/`, and the repository skills stand alone.
+- The example of `ship-professions` compiles against MCIdentity 7.0.0.
