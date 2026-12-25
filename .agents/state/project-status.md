@@ -27,8 +27,8 @@ updated: 2026-12-25
 
 ## Versions and Environment
 
-- `project-version` 0.5.0, compiled against MCIdentity 7.2.0: `gradle.properties`.
-- MCLibs compiled against, 0.7.0: `bukkit/build.gradle`.
+- `project-version` 0.5.0, compiled against MCIdentity 7.4.1: `gradle.properties`.
+- MCLibs compiled against, 0.8.0: `bukkit/build.gradle`.
 
 ## Last Change
 
