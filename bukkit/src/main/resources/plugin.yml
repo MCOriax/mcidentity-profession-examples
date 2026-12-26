@@ -23,11 +23,19 @@ softdepend:
 commands:
   mcidentityprofessionexamples:
     description: Check for a newer version of MCIdentityProfessionExamples
-    usage: /mcidentityprofessionexamples version check
+    usage: /mcidentityprofessionexamples <ask|chat|version check>
     aliases: [professionexamples]
-    permission: mcoriax.mcidentityprofessionexamples.command.version
+    permission: mcoriax.mcidentityprofessionexamples.command.version;mcoriax.mcidentityprofessionexamples.command.ask;mcoriax.mcidentityprofessionexamples.command.chat
 
 permissions:
   mcoriax.mcidentityprofessionexamples.command.version:
     description: Check for a newer version with /mcidentityprofessionexamples version check
     default: op
+
+  mcoriax.mcidentityprofessionexamples.command.ask:
+    description: Ask the AI about MCIdentityProfessionExamples with /mcidentityprofessionexamples ask. Needs MCAgentsChat.
+    default: true
+
+  mcoriax.mcidentityprofessionexamples.command.chat:
+    description: Talk to the AI about MCIdentityProfessionExamples with /mcidentityprofessionexamples chat. Needs MCAgentsChat.
+    default: true

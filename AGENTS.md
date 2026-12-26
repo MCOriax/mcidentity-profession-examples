@@ -37,7 +37,7 @@ updated: 2026-12-24
 ## External Integrations
 
 - MCIdentity core, hard dependency (7.0.0 or newer): `MCIdentityProvider#registerProfessions`, taken from the services manager, reads the files. See [Core Contract](.agents/architecture/core-contract.md).
-- MCLibs, hard dependency (0.8.0 or newer): the version check.
+- MCLibs, hard dependency (0.9.0 or newer): the version check.
 - MCMultiverse and MCRealm, soft dependencies for load order only.
 
 ## Documentation

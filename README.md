@@ -9,16 +9,26 @@ use them as they are, edit them, or copy one as the start of your own.
 
 ## Quick start
 
-1. Put MCLibs 0.8.0 or newer, MCIdentity 7.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
+1. Put MCLibs 0.9.0 or newer, MCIdentity 7.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
    into `plugins/`.
 2. Restart the server. `/identity` lists the professions.
 
 ## Version check
 
-`/mcidentityprofessionexamples version check`, or `/professionexamples version check`, compares the running version with the newest `v{version}` tag of
+`/mcidentityprofessionexamples version check`, or `/mcidentityprofessionexamples version check`, compares the running version with the newest `v{version}` tag of
 [MCOriax/mcidentity-profession-examples](https://github.com/MCOriax/mcidentity-profession-examples) and tells you the result. The plugin does the same
 once after every server start, and writes the result to the server log. A `/reload` does not
 repeat it. The command needs `mcoriax.mcidentityprofessionexamples.command.version`, which operators have by default.
+
+## Ask the AI
+
+| Command | Permission | What it does |
+| --- | --- | --- |
+| `/mcidentityprofessionexamples ask <text>` | `mcoriax.mcidentityprofessionexamples.command.ask` | Asks the AI one question or gives it one task. |
+| `/mcidentityprofessionexamples chat [text]` | `mcoriax.mcidentityprofessionexamples.command.chat` | Starts a conversation. Write in the chat, and type `exit` to end it. |
+
+These need MCAgents and MCAgentsChat. This add-on has no AI tools, so the AI only answers. To change your
+profession or read your stats, use `/identity ask`. Everyone has both permissions.
 
 ## Documentation
 
