@@ -1,14 +1,15 @@
 package io.github.mcoriax.mcidentityprofessionexamples.bukkit;
 
 import io.github.mcoriax.mcidentity.bukkit.util.ExpAction;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.lang.reflect.Field;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -21,9 +22,9 @@ class ProfessionExamplesTest {
 
     private static final File RESOURCES = new File("src/main/resources");
 
-    /** The keys of a profession file that are not EXP actions. */
+    /** The keys of a profession that are not EXP actions. */
     private static final Set<String> FIELDS =
-        Set.of("system_code", "display_name", "level", "stats_random", "stats", "skins");
+        Set.of("display_name", "level", "stats_random", "stats", "skins");
 
     private static YamlConfiguration resource(String name) {
         return YamlConfiguration.loadConfiguration(new File(RESOURCES, name));
@@ -38,24 +39,19 @@ class ProfessionExamplesTest {
     }
 
     @Test
-    void everyFileInTheJarIsWrittenToTheDataFolder() {
-        List<String> files = Arrays.stream(new File(RESOURCES, "professions").list())
-            .map(name -> name.replace(".yml", "")).sorted().toList();
-
-        assertEquals(files, MCIdentityProfessionExamplesLifecycle.PROFESSIONS);
-    }
-
-    @Test
-    void everyProfessionUsesItsFileNameAndKnownActions() throws IllegalAccessException {
+    void everyProfessionUsesKnownActions() throws IllegalAccessException {
         Set<String> known = new HashSet<>(FIELDS);
         for (Field constant : ExpAction.class.getFields()) {
             known.add((String) constant.get(null));
         }
-        for (String name : MCIdentityProfessionExamplesLifecycle.PROFESSIONS) {
-            YamlConfiguration profession = resource("professions/" + name + ".yml");
+        ConfigurationSection professions = resource("settings.yml").getConfigurationSection("professions");
 
-            assertEquals(name, profession.getString("system_code"));
-            assertTrue(known.containsAll(profession.getKeys(false)), name + ": " + profession.getKeys(false));
+        assertEquals(21, professions.getKeys(false).size());
+        for (String code : professions.getKeys(false)) {
+            ConfigurationSection profession = professions.getConfigurationSection(code);
+
+            assertEquals(code.toLowerCase(Locale.ROOT), code);
+            assertTrue(known.containsAll(profession.getKeys(false)), code + ": " + profession.getKeys(false));
         }
     }
 }

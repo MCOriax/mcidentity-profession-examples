@@ -4,12 +4,12 @@
 `miner`, `farmer` and `archer`. One universal jar runs on **SpigotMC**, **PaperMC** and
 **Folia**.
 
-MCIdentity holds the profession system. This add-on only brings profession files, so you can
-use them as they are, edit them, or copy one as the start of your own.
+MCIdentity holds the profession system. This add-on only brings professions, so you can
+use them as they are, change them, or copy one as the start of your own.
 
 ## Quick start
 
-1. Put MCLibs 0.9.0 or newer, MCIdentity 7.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
+1. Put MCLibs 0.10.0 or newer, MCIdentity 8.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
    into `plugins/`.
 2. Restart the server. `/identity` lists the professions.
 
@@ -27,8 +27,9 @@ repeat it. The command needs `mcoriax.mcidentityprofessionexamples.command.versi
 | `/mcidentityprofessionexamples ask <text>` | `mcoriax.mcidentityprofessionexamples.command.ask` | Asks the AI one question or gives it one task. |
 | `/mcidentityprofessionexamples chat [text]` | `mcoriax.mcidentityprofessionexamples.command.chat` | Starts a conversation. Write in the chat, and type `exit` to end it. |
 
-These need MCAgents and MCAgentsChat. This add-on has no AI tools, so the AI only answers. To change your
-profession or read your stats, use `/identity ask`. Everyone has both permissions.
+These need MCAgents and MCAgentsChat. The AI can change the professions of this add-on for you, if you
+have `mcoriax.mcidentityprofessionexamples.command.settings`, as operators do. To change your
+own profession or read your stats, use `/identity ask`. Everyone has the two permissions above.
 
 ## Documentation
 
@@ -40,7 +41,13 @@ profession or read your stats, use `/identity ask`. Everyone has both permission
 ## Skills
 
 Step by step guides that a person or an agent can follow on their own are in [`skills/`](skills):
-copy an example, change an example, and ship your own profession files in an add-on.
+copy an example, change an example, and ship your own professions in an add-on.
+
+## License
+
+The [MCOriax Open Core License](LICENSE): the MIT License with one added condition. If you build on this add-on, fork it,
+distribute it or sell it, say where the original comes from and link to
+<https://github.com/MCOriax/mcidentity-profession-examples>.
 
 ## Working with agents
 

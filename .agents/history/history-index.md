@@ -10,6 +10,7 @@ updated: 2026-12-26
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-profession-settings|Profession Settings]]
 - 2026-12-26: [[2026-12-26-ask-and-chat|Ask and Chat]]
 - 2026-12-25: [[2026-12-25-security-audit|Security Audit]]
 - 2026-12-24: [[2026-12-24-run-by-default|Run by Default]]

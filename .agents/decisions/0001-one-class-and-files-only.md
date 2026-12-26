@@ -11,6 +11,9 @@ related:
 
 # 0001 One Class and Files Only
 
+> [!note]
+> The files became settings: [[0005-professions-are-settings]].
+
 ## Context
 
 The professions had to leave the core jar. The core already has a reader for profession files.

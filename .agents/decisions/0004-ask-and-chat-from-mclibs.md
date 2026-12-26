@@ -19,4 +19,4 @@ The owner wants every plugin to have `ask` and `chat`, which send the AI only th
 
 ## Consequences
 
-- MCLibs 0.9.0 is needed. MCAgents and MCAgentsChat stay optional.
+- MCLibs 0.10.0 is needed. MCAgents and MCAgentsChat stay optional.
