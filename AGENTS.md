@@ -11,33 +11,33 @@ updated: 2026-12-24
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`mcidentity-profession-examples` builds MCIdentityProfessionExamples, an add-on that gives the MCIdentity core plugin 21 ready-made professions on SpigotMC, PaperMC and Folia from one universal jar. It holds profession files and one plugin class, and stores nothing.
+`mcidentity-profession-examples` builds MCIdentityProfessionExamples, an add-on that gives the MCIdentity core plugin 21 ready-made professions on SpigotMC, PaperMC and Folia from one universal jar. It holds professions as settings and one plugin class, and stores nothing itself.
 
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
-- Shared build logic from `io.github.mcengine.build-logic` 0.5.1 (`build.gradle`)
+- Shared build logic from `io.github.mcengine.build-logic` 0.6.0 (`build.gradle`)
 - Version 0.6.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
 | Path | Purpose |
 |------|---------|
-| `bukkit/` | The plugin class and its tests. Published. Holds `plugin.yml` and `professions/*.yml`, and builds the server jar. |
+| `bukkit/` | The plugin class and its tests. Published. Holds `plugin.yml` and `settings.yml`, with the professions, and builds the server jar. |
 | `skills/` | Published skills for users of the add-on. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
 
 ## Key Boundaries
 
-- Reading, storing and rewarding professions belongs to the core. This repository only brings files, and reaches the core only through `MCIdentityProvider`. See [Repository Rules](.agents/architecture/repository-rules.md).
+- Reading, storing and rewarding professions belongs to the core. This repository only brings settings, and reaches the core only through `MCIdentityProvider`. See [Repository Rules](.agents/architecture/repository-rules.md).
 - `MCIdentityProfessionExamplesPlugin` holds only what the server calls and hands it to `MCIdentityProfessionExamplesLifecycle`. This add-on has no API of its own.
 - Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
 
 ## External Integrations
 
-- MCIdentity core, hard dependency (7.0.0 or newer): `MCIdentityProvider#registerProfessions`, taken from the services manager, reads the files. See [Core Contract](.agents/architecture/core-contract.md).
-- MCLibs, hard dependency (0.9.0 or newer): the version check.
+- MCIdentity core, hard dependency (8.0.0 or newer): `MCIdentityProvider#registerProfessions`, taken from the services manager, reads the professions. See [Core Contract](.agents/architecture/core-contract.md).
+- MCLibs, hard dependency (0.10.0 or newer): the settings, the version check, `ask` and `chat`.
 - MCMultiverse and MCRealm, soft dependencies for load order only.
 
 ## Documentation
@@ -50,7 +50,7 @@ updated: 2026-12-24
 For changing this repository:
 
 - [Build and Test](.agents/skills/build-and-test/SKILL.md): before every commit that changes code or a profession
-- [Add an Example Profession](.agents/skills/add-profession/SKILL.md): a new or changed profession file
+- [Add an Example Profession](.agents/skills/add-profession/SKILL.md): a new or changed profession
 - [Publish a Release](.agents/skills/publish-release/SKILL.md): ship an approved version
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
 
@@ -58,7 +58,7 @@ For users of the add-on (published):
 
 - [Copy an Example Profession](skills/mcidentityprofessionexamples-copy-profession/SKILL.md): own profession from an example
 - [Change an Example Profession](skills/mcidentityprofessionexamples-change-profession/SKILL.md): edit, remove or restore one
-- [Ship Profession Files](skills/mcidentityprofessionexamples-ship-professions/SKILL.md): own add-on jar
+- [Ship Professions](skills/mcidentityprofessionexamples-ship-professions/SKILL.md): own add-on jar
 
 ## State and History
 

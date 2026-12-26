@@ -2,7 +2,7 @@
 
 [← Back to README](../../README.md)
 
-Each profession is one file in `plugins/MCIdentityProfessionExamples/professions/`. The
+Each profession is a block under `professions` in the settings of the add-on. The
 actions below give EXP while a player wears it. What each action means is in
 [Custom Profession EXP Gain](https://github.com/MCOriax/mcidentity/blob/master/wiki/guides/custom-exp.md)
 of MCIdentity.

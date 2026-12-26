@@ -13,7 +13,7 @@ updated: 2026-12-26
 
 ## Implemented Capabilities
 
-- 21 profession files, registered with the core: complete, see [[core-contract]]
+- 21 professions as settings, registered with the core: complete, see [[core-contract]]
 - Three published skills under `skills/`: complete
 - `/mcidentityprofessionexamples version check` and one check after every server start, through `PluginVersions` of MCLibs.
 - `/mcidentityprofessionexamples ask` and `/mcidentityprofessionexamples chat`: complete, see [[0004-ask-and-chat-from-mclibs]]
@@ -24,13 +24,13 @@ updated: 2026-12-26
 |-------|---------|-------------|----------|
 | Build and tests | `./gradlew build` | passed | 2026-12-26 |
 
-`ProfessionExamplesTest` proves that the jar's files match the plugin's list, that each file is named after its `system_code`, and that every action key exists in the core.
+`ProfessionExamplesTest` proves that there are 21 professions and that every action key exists in the core.
 
 ## Versions and Environment
 
-- `project-version` 0.6.0, compiled against MCIdentity 7.4.1: `gradle.properties`.
-- MCLibs compiled against, 0.9.0: `bukkit/build.gradle`.
+- `project-version` 0.6.0, compiled against MCIdentity 8.0.0: `gradle.properties`.
+- MCLibs compiled against, 0.10.0: `bukkit/build.gradle`.
 
 ## Last Change
 
-- [[2026-12-26-ask-and-chat|Ask and Chat]]
+- [[2026-12-26-profession-settings|Profession Settings]]

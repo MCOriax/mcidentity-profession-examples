@@ -8,8 +8,7 @@ website: https://github.com/MCOriax/mcidentity-profession-examples
 description: 21 ready-made professions for MCIdentity on SpigotMC, PaperMC, and Folia
 
 # MCLibs holds the code MCEngine family plugins share. MCIdentity reads and stores
-# the professions. It must be 7.0.0 or newer: on an older
-# one this plugin disables itself.
+# the professions. It must be 8.0.0 or newer.
 depend:
   - MCLibs
   - MCIdentity
@@ -39,3 +38,7 @@ permissions:
   mcoriax.mcidentityprofessionexamples.command.chat:
     description: Talk to the AI about MCIdentityProfessionExamples with /mcidentityprofessionexamples chat. Needs MCAgentsChat.
     default: true
+
+  mcoriax.mcidentityprofessionexamples.command.settings:
+    description: Let the AI read and change the settings of MCIdentityProfessionExamples for you.
+    default: op
