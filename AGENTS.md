@@ -33,11 +33,12 @@ updated: 2026-12-24
 - Reading, storing and rewarding professions belongs to the core. This repository only brings settings, and reaches the core only through `MCIdentityProvider`. See [Repository Rules](.agents/architecture/repository-rules.md).
 - `MCIdentityProfessionExamplesPlugin` holds only what the server calls and hands it to `MCIdentityProfessionExamplesLifecycle`. This add-on has no API of its own.
 - Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
+- The plugin writes to the log of MCLibs, through `PluginLogs`.
 
 ## External Integrations
 
 - MCIdentity core, hard dependency (8.0.0 or newer): `MCIdentityProvider#registerProfessions`, taken from the services manager, reads the professions. See [Core Contract](.agents/architecture/core-contract.md).
-- MCLibs, hard dependency (0.10.0 or newer): the settings, the version check, `ask` and `chat`.
+- MCLibs, hard dependency (0.14.0 or newer): the settings, the version check, `ask` and `chat`.
 - MCMultiverse and MCRealm, soft dependencies for load order only.
 
 ## Documentation
