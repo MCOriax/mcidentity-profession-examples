@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the repository, with implemented capabilities, build and test health, and versions.
 tags:
   - agents/state
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Project Status
@@ -22,7 +22,7 @@ updated: 2026-12-26
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | passed | 2026-12-26 |
+| Build and tests | `./gradlew build` | passed | 2026-12-28 |
 
 `ProfessionExamplesTest` proves that there are 21 professions and that every action key exists in the core.
 
@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-profession-settings|Profession Settings]]
+- [[2026-12-28-command-visibility|Command Visibility]]
