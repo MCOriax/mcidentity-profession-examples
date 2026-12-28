@@ -17,6 +17,7 @@ updated: 2026-12-28
 - Three published skills under `skills/`: complete
 - `/mcidentityprofessionexamples version check` and one check after every server start, through `PluginVersions` of MCLibs.
 - `/mcidentityprofessionexamples ask` and `/mcidentityprofessionexamples chat`: complete, see [[0004-ask-and-chat-from-mclibs]]
+- `/mcidentityprofessionexamples log`, and every change in the event and audit log of MCLibs: complete, see [[2026-12-28-event-and-audit-log]]
 
 ## Build and Test Health
 
@@ -29,8 +30,8 @@ updated: 2026-12-28
 ## Versions and Environment
 
 - `project-version` 0.7.1, compiled against MCIdentity 8.0.0: `gradle.properties`.
-- MCLibs compiled against, 0.10.0: `bukkit/build.gradle`.
+- MCLibs compiled against, 0.14.0: `bukkit/build.gradle`.
 
 ## Last Change
 
-- [[2026-12-28-command-visibility|Command Visibility]]
+- [[2026-12-28-event-and-audit-log|Event and Audit Log]]

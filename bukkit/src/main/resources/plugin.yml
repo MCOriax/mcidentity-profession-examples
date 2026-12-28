@@ -25,7 +25,7 @@ commands:
     # The server sends this line to everyone, so it names no subcommand. The help lists what the reader may use.
     usage: /mcidentityprofessionexamples help
     aliases: [professionexamples]
-    permission: mcoriax.mcidentityprofessionexamples.command.version;mcoriax.mcidentityprofessionexamples.command.ask;mcoriax.mcidentityprofessionexamples.command.chat
+    permission: mcoriax.mcidentityprofessionexamples.command.version;mcoriax.mcidentityprofessionexamples.command.ask;mcoriax.mcidentityprofessionexamples.command.chat;mcoriax.mcidentityprofessionexamples.command.log
 
 permissions:
   mcoriax.mcidentityprofessionexamples.command.version:
@@ -42,4 +42,7 @@ permissions:
 
   mcoriax.mcidentityprofessionexamples.command.settings:
     description: Let the AI read and change the settings of MCIdentityProfessionExamples for you.
+    default: op
+  mcoriax.mcidentityprofessionexamples.command.log:
+    description: Read the event log and the audit log of MCIdentityProfessionExamples with /mcidentityprofessionexamples log, also through the AI.
     default: op

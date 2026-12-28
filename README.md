@@ -9,7 +9,7 @@ use them as they are, change them, or copy one as the start of your own.
 
 ## Quick start
 
-1. Put MCLibs 0.10.0 or newer, MCIdentity 8.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
+1. Put MCLibs 0.14.0 or newer, MCIdentity 8.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
    into `plugins/`.
 2. Restart the server. `/identity` lists the professions.
 
@@ -30,6 +30,20 @@ repeat it. The command needs `mcoriax.mcidentityprofessionexamples.command.versi
 These need MCAgents and MCAgentsChat. The AI can change the professions of this add-on for you, if you
 have `mcoriax.mcidentityprofessionexamples.command.settings`, as operators do. To change your
 own profession or read your stats, use `/identity ask`. Everyone has the two permissions above.
+
+## Event and audit log
+
+MCIdentityProfessionExamples writes what happens to the log of MCLibs. `/mcidentityprofessionexamples log events` shows it, and `/mcidentityprofessionexamples log audit` shows who changed what.
+Both need `mcoriax.mcidentityprofessionexamples.command.log`, which operators have. Whoever has it can also ask the AI, with `/mcidentityprofessionexamples ask`.
+
+| Entry | Log | What it says |
+| --- | --- | --- |
+| `professions.registered` | event | How many professions the add-on handed to MCIdentity at the start. |
+
+Every use of a command, every menu a player opens, every use of an AI tool, each changed setting, failed and slow
+database calls, warnings, the start and the stop are written too. The log never holds chat, passwords, tokens, keys,
+addresses, coordinates or items. [The log of every plugin](https://github.com/MCEngine/mclibs/blob/master/wiki/guides/logs.md)
+explains the filters and how long entries are kept.
 
 ## Documentation
 
