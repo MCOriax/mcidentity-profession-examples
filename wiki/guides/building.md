@@ -9,5 +9,5 @@
 The jar is `build/libs/MCIdentityProfessionExamples-<version>.jar`. Gradle
 downloads its own JDK 25.
 
-The build uses the published MCIdentity library from GitHub Packages, so set `GITHUB_ACTOR`
+The build uses the published MCIdentityProfessions and MCIdentity libraries from GitHub Packages, so set `GITHUB_ACTOR`
 and `GITHUB_TOKEN` in the environment, with a token that has `read:packages`.
