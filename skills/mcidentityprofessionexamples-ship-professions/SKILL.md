@@ -1,14 +1,14 @@
 ---
 name: mcidentityprofessionexamples-ship-professions
-description: Lets another plugin ship its own professions in its jar and add them to MCIdentity. Use it when you build an add-on like MCIdentityProfessionExamples with your own professions.
+description: Lets another plugin ship its own professions in its jar and add them to MCIdentityProfessions. Use it when you build an add-on like MCIdentityProfessionExamples with your own professions.
 metadata:
   tags: agents/skill plugin/mcidentityprofessionexamples
-  updated: "2026-12-26"
+  updated: "2027-01-01"
 ---
 
 # Ship Professions in an Add-on
 
-Builds a small plugin whose settings hold professions, and registers them with MCIdentity. MCIdentityProfessionExamples is not needed for it, and has no API of its own.
+Builds a small plugin whose settings hold professions, and registers them with MCIdentityProfessions. MCIdentityProfessionExamples is not needed for it, and has no API of its own.
 
 ## When to Use
 
@@ -16,7 +16,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
 
 ## Prerequisites
 
-- On the server: MCIdentity 8.0.0 or newer and its required plugin MCLibs, 0.14.0 or newer.
+- On the server: MCIdentityProfessions 0.1.0 or newer and its required plugins MCIdentity 9.0.0 or newer and MCLibs 0.14.0 or newer.
 - Java 25.
 - `GITHUB_ACTOR` and a `GITHUB_TOKEN` with `read:packages` in the environment, for GitHub Packages.
 
@@ -34,7 +34,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
    repositories {
        mavenCentral()
        maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
-       for (repository in ['MCOriax/mcidentity', 'MCEngine/mclibs']) {
+       for (repository in ['MCOriax/mcidentity-professions', 'MCOriax/mcidentity', 'MCEngine/mclibs']) {
            maven {
                url = "https://maven.pkg.github.com/${repository}"
                credentials {
@@ -47,13 +47,12 @@ Builds a small plugin whose settings hold professions, and registers them with M
 
    dependencies {
        compileOnly 'org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT'
-       compileOnly 'io.github.mcoriax:mcidentity-api:8.0.0'
-       compileOnly 'io.github.mcoriax:mcidentity-common:8.0.0'
-       compileOnly 'io.github.mcengine:mclibs-bukkit:0.10.0'
+       compileOnly 'io.github.mcoriax:mcidentity-professions-common:0.1.0'
+       compileOnly 'io.github.mcengine:mclibs-bukkit:0.14.0'
    }
    ```
 
-   Never shade MCIdentity into your jar.
+   This one dependency is enough, because it brings MCIdentity with it. Never shade it into your jar.
 
 2. Create `src/main/resources/plugin.yml`:
 
@@ -63,7 +62,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
    main: com.example.myprofessions.MyProfessionsPlugin
    api-version: '1.20'
    folia-supported: true
-   depend: [MCLibs, MCIdentity]
+   depend: [MCLibs, MCIdentityProfessions]
    ```
 
 3. Create `src/main/resources/settings.yml`. The key of each block is the code of a profession:
@@ -86,7 +85,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
    package com.example.myprofessions;
 
    import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
-   import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
+   import io.github.mcoriax.mcidentityprofessions.common.MCIdentityProfessionsProvider;
    import org.bukkit.configuration.ConfigurationSection;
    import org.bukkit.plugin.java.JavaPlugin;
 
@@ -95,9 +94,10 @@ Builds a small plugin whose settings hold professions, and registers them with M
        @Override
        public void onEnable() {
            PluginSettings.load(this);
-           MCIdentityProvider provider = getServer().getServicesManager().load(MCIdentityProvider.class);
+           MCIdentityProfessionsProvider provider =
+                   getServer().getServicesManager().load(MCIdentityProfessionsProvider.class);
            if (provider == null) {
-               getLogger().warning("MCIdentity is disabled. Disabling...");
+               getLogger().warning("MCIdentityProfessions is disabled. Disabling...");
                getServer().getPluginManager().disablePlugin(this);
                return;
            }
@@ -116,9 +116,9 @@ Builds a small plugin whose settings hold professions, and registers them with M
 
 ## The Call
 
-`void MCIdentityProvider#registerProfessions(Map<String, ?> professions)` reads each entry as a profession, with the key as its code. Call it on the server thread in `onEnable`. A profession that is broken, or whose code already exists, is skipped with a line in the console. The settings of MCIdentity are read first and win. The code `player` belongs to MCIdentity. Never change a code after release.
+`void MCIdentityProfessionsProvider#registerProfessions(Map<String, ?> professions)` reads each entry as a profession, with the key as its code. Call it on the server thread in `onEnable`. A profession that is broken, or whose code already exists, is skipped with a line in the console. The settings of MCIdentityProfessions are read first and win. The code `player` belongs to MCIdentityProfessions. Never change a code after release.
 
 ## Verification
 
 1. The console shows `Loaded profession config for: Gem Miner (gem_miner)`.
-2. With the permission `mcoriax.mcidentity.profession.gem_miner`, `/identity wear gem_miner` works.
+2. With the permission `mcoriax.mcidentity.profession.gem_miner`, `/profession wear gem_miner` works.

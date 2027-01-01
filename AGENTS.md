@@ -11,13 +11,13 @@ updated: 2026-12-24
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
-`mcidentity-profession-examples` builds MCIdentityProfessionExamples, an add-on that gives the MCIdentity core plugin 21 ready-made professions on SpigotMC, PaperMC and Folia from one universal jar. It holds professions as settings and one plugin class, and stores nothing itself.
+`mcidentity-profession-examples` builds MCIdentityProfessionExamples, an add-on that gives the MCIdentityProfessions add-on of MCIdentity 21 ready-made professions on SpigotMC, PaperMC and Folia from one universal jar. It holds professions as settings and one plugin class, and stores nothing itself.
 
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.6.0 (`build.gradle`)
-- Version 0.8.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.9.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
@@ -30,21 +30,21 @@ updated: 2026-12-24
 
 ## Key Boundaries
 
-- Reading, storing and rewarding professions belongs to the core. This repository only brings settings, and reaches the core only through `MCIdentityProvider`. See [Repository Rules](.agents/architecture/repository-rules.md).
+- Reading, storing and rewarding professions belongs to MCIdentityProfessions. This repository only brings settings, and reaches it only through `MCIdentityProfessionsProvider`. See [Repository Rules](.agents/architecture/repository-rules.md).
 - `MCIdentityProfessionExamplesPlugin` holds only what the server calls and hands it to `MCIdentityProfessionExamplesLifecycle`. This add-on has no API of its own.
 - Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
 - The plugin writes to the log of MCLibs, through `PluginLogs`.
 
 ## External Integrations
 
-- MCIdentity core, hard dependency (8.0.0 or newer): `MCIdentityProvider#registerProfessions`, taken from the services manager, reads the professions. See [Core Contract](.agents/architecture/core-contract.md).
+- MCIdentityProfessions, hard dependency (0.1.0 or newer, brings the MCIdentity core): `MCIdentityProfessionsProvider#registerProfessions`, taken from the services manager, reads the professions. See [Core Contract](.agents/architecture/core-contract.md).
 - MCLibs, hard dependency (0.14.0 or newer): the settings, the version check, `ask` and `chat`.
 - MCMultiverse and MCRealm, soft dependencies for load order only.
 
 ## Documentation
 
 - [Repository Rules](.agents/architecture/repository-rules.md): standing rules, build and CI facts
-- [Core Contract](.agents/architecture/core-contract.md): what the add-on hands to MCIdentity
+- [Core Contract](.agents/architecture/core-contract.md): what the add-on hands to MCIdentityProfessions
 
 ## Skills
 

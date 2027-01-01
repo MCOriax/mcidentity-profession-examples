@@ -6,6 +6,6 @@ plugins {
 
 mcengineBuild {
     pluginName = 'MCIdentityProfessionExamples'
-    // MCIdentity's published bukkit module brings MCLibs types with it.
-    packageRepositories = ['MCOriax/mcidentity', 'MCEngine/mclibs']
+    // MCIdentityProfessions brings MCIdentity and MCLibs types with it.
+    packageRepositories = ['MCOriax/mcidentity-professions', 'MCOriax/mcidentity', 'MCEngine/mclibs']
 }

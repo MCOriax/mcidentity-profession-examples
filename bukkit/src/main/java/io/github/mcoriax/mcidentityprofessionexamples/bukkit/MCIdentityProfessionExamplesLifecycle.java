@@ -5,13 +5,13 @@ import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
 import io.github.mcengine.mclibs.bukkit.version.PluginVersions;
 import io.github.mcengine.mclibs.common.log.LogDraft;
-import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
+import io.github.mcoriax.mcidentityprofessions.common.MCIdentityProfessionsProvider;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Gives MCIdentity 21 ready-made professions. They are settings of this plugin,
- * which the server owner can change; MCIdentity does the rest.
+ * Gives MCIdentityProfessions 21 ready-made professions. They are settings of this plugin,
+ * which the server owner can change; MCIdentityProfessions does the rest.
  */
 final class MCIdentityProfessionExamplesLifecycle {
 
@@ -27,14 +27,15 @@ final class MCIdentityProfessionExamplesLifecycle {
     /** Starts the plugin. */
     void start() {
         PluginSettings.load(plugin);
-        MCIdentityProvider identity = plugin.getServer().getServicesManager().load(MCIdentityProvider.class);
-        if (identity == null) {
-            refuse("MCIdentity 8.0.0 or newer is required.");
+        MCIdentityProfessionsProvider professionsProvider =
+                plugin.getServer().getServicesManager().load(MCIdentityProfessionsProvider.class);
+        if (professionsProvider == null) {
+            refuse("MCIdentityProfessions 0.1.0 or newer is required.");
             return;
         }
         ConfigurationSection professions = plugin.getConfig().getConfigurationSection("professions");
         if (professions != null) {
-            identity.registerProfessions(professions.getValues(false));
+            professionsProvider.registerProfessions(professions.getValues(false));
             PluginLogs.of(plugin).record(LogDraft.operation("professions.registered")
                     .with("professions", professions.getKeys(false).size()));
         }

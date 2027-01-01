@@ -5,13 +5,13 @@ api-version: '1.20'
 folia-supported: true
 author: MCOriax
 website: https://github.com/MCOriax/mcidentity-profession-examples
-description: 21 ready-made professions for MCIdentity on SpigotMC, PaperMC, and Folia
+description: 21 ready-made professions for MCIdentityProfessions on SpigotMC, PaperMC, and Folia
 
-# MCLibs holds the code MCEngine family plugins share. MCIdentity reads and stores
-# the professions. It must be 8.0.0 or newer.
+# MCLibs holds the code MCEngine family plugins share. MCIdentityProfessions reads and stores
+# the professions. It must be 0.1.0 or newer and brings MCIdentity.
 depend:
   - MCLibs
-  - MCIdentity
+  - MCIdentityProfessions
 
 # Optional: listed so that, when installed, they enable first, the load order every
 # MCPlugins plugin declares.

@@ -22,7 +22,7 @@ metadata:
 ## Steps
 
 1. Read `AGENTS.md` and the state files before the work.
-2. Update every doc the change makes wrong, in the same commit. Each skill must work with only its own file. When the profession list, the file format or the MCIdentity version changes, change the `skills/` files that show it in the same commit.
+2. Update every doc the change makes wrong, in the same commit. Each skill must work with only its own file. When the profession list, the file format or the MCIdentityProfessions version changes, change the `skills/` files that show it in the same commit.
 3. Add a history entry and list it in the index. Record a significant choice as a decision.
 4. Update the project status and the `updated` dates.
 
