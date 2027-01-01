@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentityprofessionexamples.bukkit;
 
-import io.github.mcoriax.mcidentity.bukkit.util.ExpAction;
+import io.github.mcoriax.mcidentityprofessions.bukkit.util.ExpAction;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Proves the resources of the distributed jar fit the plugin class and MCIdentity.
+ * Proves the resources of the distributed jar fit the plugin class and MCIdentityProfessions.
  */
 class ProfessionExamplesTest {
 
@@ -35,7 +35,7 @@ class ProfessionExamplesTest {
         YamlConfiguration descriptor = resource("plugin.yml");
 
         assertEquals(MCIdentityProfessionExamplesPlugin.class.getName(), descriptor.getString("main"));
-        assertEquals(List.of("MCLibs", "MCIdentity"), descriptor.getStringList("depend"));
+        assertEquals(List.of("MCLibs", "MCIdentityProfessions"), descriptor.getStringList("depend"));
     }
 
     @Test

@@ -1,17 +1,17 @@
 # MCIdentityProfessionExamples
 
-21 ready-made professions for [MCIdentity](https://github.com/MCOriax/mcidentity), such as
+21 ready-made professions for [MCIdentityProfessions](https://github.com/MCOriax/mcidentity-professions), such as
 `miner`, `farmer` and `archer`. One universal jar runs on **SpigotMC**, **PaperMC** and
 **Folia**.
 
-MCIdentity holds the profession system. This add-on only brings professions, so you can
+MCIdentityProfessions holds the profession system. This add-on only brings professions, so you can
 use them as they are, change them, or copy one as the start of your own.
 
 ## Quick start
 
-1. Put MCLibs 0.14.0 or newer, MCIdentity 8.0.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
+1. Put MCLibs 0.14.0 or newer, MCIdentity 9.0.0 or newer, MCIdentityProfessions 0.1.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
    into `plugins/`.
-2. Restart the server. `/identity` lists the professions.
+2. Restart the server. `/profession` lists the professions.
 
 ## Version check
 
@@ -29,7 +29,7 @@ repeat it. The command needs `mcoriax.mcidentityprofessionexamples.command.versi
 
 These need MCAgents and MCAgentsChat. The AI can change the professions of this add-on for you, if you
 have `mcoriax.mcidentityprofessionexamples.command.settings`, as operators do. To change your
-own profession or read your stats, use `/identity ask`. Everyone has the two permissions above.
+own profession or read your stats, use `/profession ask`. Everyone has the two permissions above.
 
 ## Event and audit log
 
@@ -38,7 +38,7 @@ Both need `mcoriax.mcidentityprofessionexamples.command.log`, which operators ha
 
 | Entry | Log | What it says |
 | --- | --- | --- |
-| `professions.registered` | event | How many professions the add-on handed to MCIdentity at the start. |
+| `professions.registered` | event | How many professions the add-on handed to MCIdentityProfessions at the start. |
 
 Every use of a command, every menu a player opens, every use of an AI tool, each changed setting, failed and slow
 database calls, warnings, the start and the stop are written too. The log never holds chat, passwords, tokens, keys,

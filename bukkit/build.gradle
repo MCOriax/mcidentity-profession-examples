@@ -1,4 +1,4 @@
 dependencies {
     compileOnly "io.github.mcengine:mclibs-bukkit:0.14.0"
-    compileOnly "io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}"
+    compileOnly "io.github.mcoriax:mcidentity-professions-bukkit:${project.property('mcidentity-professions-version')}"
 }

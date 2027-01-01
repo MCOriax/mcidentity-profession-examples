@@ -1,9 +1,9 @@
 ---
 name: mcidentityprofessionexamples-change-profession
-description: Lets a server owner change, remove or restore one of the professions that MCIdentityProfessionExamples adds to MCIdentity. Use it when an example profession gives too much or too little EXP, has the wrong name or levels, or should go away.
+description: Lets a server owner change, remove or restore one of the professions that MCIdentityProfessionExamples adds to MCIdentityProfessions. Use it when an example profession gives too much or too little EXP, has the wrong name or levels, or should go away.
 metadata:
   tags: agents/skill plugin/mcidentityprofessionexamples
-  updated: "2026-12-26"
+  updated: "2027-01-01"
 ---
 
 # Change an Example Profession
@@ -17,7 +17,7 @@ Edits a profession that the add-on already provides, and keeps its code.
 
 ## Prerequisites
 
-- MCIdentity 8.0.0 or newer, its required plugin MCLibs and MCIdentityProfessionExamples in `plugins/`.
+- MCIdentityProfessions 0.1.0 or newer, its required plugins MCIdentity and MCLibs, and MCIdentityProfessionExamples in `plugins/`.
 
 ## Steps
 
@@ -45,7 +45,7 @@ Edits a profession that the add-on already provides, and keeps its code.
 
 4. Restart the server.
 
-A profession with the same code in the settings of MCIdentity wins over the one of the add-on. Look there if your change has no effect: `/mclibs settings get MCIdentity professions.miner`.
+A profession with the same code in the settings of MCIdentityProfessions wins over the one of the add-on. Look there if your change has no effect: `/mclibs settings get MCIdentityProfessions professions.miner`.
 
 ## The Keys
 
@@ -54,7 +54,7 @@ A profession with the same code in the settings of MCIdentity wins over the one 
 | `display_name` | The name players see. |
 | `level.max` | The highest level, at least 1. |
 | `level.exp_up` | The EXP that each level costs, at least 0. With 0 nobody levels up. |
-| `stats`, `stats_random` | Values that MCIdentity only keeps for other plugins. A player does not get them. |
+| `stats`, `stats_random` | Values that MCIdentityProfessions only keeps for other plugins. A player does not get them. |
 | `skins` | List of Base64 head textures. The menu shows the first. |
 | any other key | An action that gives EXP while the profession is worn. |
 
@@ -65,4 +65,4 @@ The examples use action keys such as `break_ore`, `kill_mob`, `harvest_crop`, `f
 ## Verification
 
 1. The console shows `Loaded profession config for: Miner (miner)` and no `Skipped` line for your profession.
-2. With the permission `mcoriax.mcidentity.profession.miner`, run `/identity wear miner`, do the rewarded action and check the EXP with `/identity check`.
+2. With the permission `mcoriax.mcidentity.profession.miner`, run `/profession wear miner`, do the rewarded action and check the EXP with `/profession check`.

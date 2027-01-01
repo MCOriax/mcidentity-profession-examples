@@ -11,8 +11,8 @@ them. Use the commands in the game or in the console, and restart the server aft
 | Change a part of it | `/mclibs settings set MCIdentityProfessionExamples professions.miner.level.max 60` |
 | Remove it | `/mclibs settings remove MCIdentityProfessionExamples professions.miner` |
 | Get the example back | `/mclibs settings reset MCIdentityProfessionExamples professions.miner` |
-| Add your own profession | Save it as `professions.{code}` of **MCIdentity**, see [Custom Profession EXP Gain](https://github.com/MCOriax/mcidentity/blob/master/wiki/guides/custom-exp.md). |
-| Replace an example | Save one with the same code in MCIdentity. That one wins. |
+| Add your own profession | Save it as `professions.{code}` of **MCIdentityProfessions**, see [Custom Profession EXP Gain](https://github.com/MCOriax/mcidentity-professions/blob/master/wiki/guides/custom-exp.md). |
+| Replace an example | Save one with the same code in MCIdentityProfessions. That one wins. |
 
 You can also tell the AI, with `/mcidentityprofessionexamples chat`. It needs MCAgents and MCAgentsChat.
 
