@@ -14,7 +14,7 @@ updated: 2027-01-01
 
 | Step | Who |
 |---|---|
-| Load `settings.yml` and the changes of the server owner with `PluginSettings` of MCLibs | this add-on |
+| Load `DefaultSettings` and the changes of the server owner with `PluginSettings` of MCLibs | this add-on |
 | Take `MCIdentityProfessionsProvider` from the services manager and call `registerProfessions(Map)` in `onEnable` | this add-on |
 | Read each profession, skip a code that already exists, store the rest on the first tick | MCIdentityProfessions |
 

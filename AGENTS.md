@@ -17,13 +17,13 @@ updated: 2026-12-24
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.6.0 (`build.gradle`)
-- Version 0.9.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.10.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
 | Path | Purpose |
 |------|---------|
-| `bukkit/` | The plugin class and its tests. Published. Holds `plugin.yml` and `settings.yml`, with the professions, and builds the server jar. |
+| `bukkit/` | The plugin class and its tests. Published. Holds `plugin.yml` and the setting defaults (`DefaultSettings`), with the professions, and builds the server jar. |
 | `skills/` | Published skills for users of the add-on. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
@@ -38,7 +38,7 @@ updated: 2026-12-24
 ## External Integrations
 
 - MCIdentityProfessions, hard dependency (0.1.0 or newer, brings the MCIdentity core): `MCIdentityProfessionsProvider#registerProfessions`, taken from the services manager, reads the professions. See [Core Contract](.agents/architecture/core-contract.md).
-- MCLibs, hard dependency (0.14.0 or newer): the settings, the version check, `ask` and `chat`.
+- MCLibs, hard dependency (0.15.0 or newer): the settings, the version check, `ask` and `chat`.
 - MCMultiverse and MCRealm, soft dependencies for load order only.
 
 ## Documentation
