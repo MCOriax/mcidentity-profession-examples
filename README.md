@@ -9,7 +9,7 @@ use them as they are, change them, or copy one as the start of your own.
 
 ## Quick start
 
-1. Put MCLibs 0.14.0 or newer, MCIdentity 9.0.0 or newer, MCIdentityProfessions 0.1.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
+1. Put MCLibs 0.15.0 or newer, MCIdentity 9.0.0 or newer, MCIdentityProfessions 0.1.0 or newer and `MCIdentityProfessionExamples-<version>.jar`
    into `plugins/`.
 2. Restart the server. `/profession` lists the professions.
 

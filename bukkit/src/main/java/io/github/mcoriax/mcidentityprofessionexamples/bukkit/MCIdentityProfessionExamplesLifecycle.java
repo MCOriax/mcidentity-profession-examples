@@ -26,7 +26,7 @@ final class MCIdentityProfessionExamplesLifecycle {
 
     /** Starts the plugin. */
     void start() {
-        PluginSettings.load(plugin);
+        PluginSettings.load(plugin, DefaultSettings.YAML);
         MCIdentityProfessionsProvider professionsProvider =
                 plugin.getServer().getServicesManager().load(MCIdentityProfessionsProvider.class);
         if (professionsProvider == null) {

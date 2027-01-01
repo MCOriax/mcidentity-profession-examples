@@ -16,7 +16,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
 
 ## Prerequisites
 
-- On the server: MCIdentityProfessions 0.1.0 or newer and its required plugins MCIdentity 9.0.0 or newer and MCLibs 0.14.0 or newer.
+- On the server: MCIdentityProfessions 0.1.0 or newer and its required plugins MCIdentity 9.0.0 or newer and MCLibs 0.15.0 or newer.
 - Java 25.
 - `GITHUB_ACTOR` and a `GITHUB_TOKEN` with `read:packages` in the environment, for GitHub Packages.
 
@@ -48,7 +48,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
    dependencies {
        compileOnly 'org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT'
        compileOnly 'io.github.mcoriax:mcidentity-professions-common:0.1.0'
-       compileOnly 'io.github.mcengine:mclibs-bukkit:0.14.0'
+       compileOnly 'io.github.mcengine:mclibs-bukkit:0.15.0'
    }
    ```
 
@@ -65,18 +65,28 @@ Builds a small plugin whose settings hold professions, and registers them with M
    depend: [MCLibs, MCIdentityProfessions]
    ```
 
-3. Create `src/main/resources/settings.yml`. The key of each block is the code of a profession:
+3. Create `src/main/java/com/example/myprofessions/Defaults.java` with the professions as YAML text. The key of each block is the code of a profession. Ship no `settings.yml`:
 
-   ```yaml
-   professions:
-     gem_miner:
-       display_name: "Gem Miner"
-       level:
-         max: 50
-         exp_up: 500
-       break_ore:
-         diamond_ore: 20~30
-         emerald_ore: 25
+   ```java
+   package com.example.myprofessions;
+
+   final class Defaults {
+
+       static final String YAML = """
+           professions:
+             gem_miner:
+               display_name: "Gem Miner"
+               level:
+                 max: 50
+                 exp_up: 500
+               break_ore:
+                 diamond_ore: 20~30
+                 emerald_ore: 25
+           """;
+
+       private Defaults() {
+       }
+   }
    ```
 
 4. Create `src/main/java/com/example/myprofessions/MyProfessionsPlugin.java`:
@@ -93,7 +103,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
 
        @Override
        public void onEnable() {
-           PluginSettings.load(this);
+           PluginSettings.load(this, Defaults.YAML);
            MCIdentityProfessionsProvider provider =
                    getServer().getServicesManager().load(MCIdentityProfessionsProvider.class);
            if (provider == null) {
@@ -110,7 +120,7 @@ Builds a small plugin whose settings hold professions, and registers them with M
    }
    ```
 
-   `PluginSettings` of MCLibs fills `getConfig()` from your `settings.yml` and from the changes in the database. The server owner changes a profession with `/mclibs settings set MyProfessions professions.gem_miner.level.max 60`.
+   `PluginSettings` of MCLibs fills `getConfig()` from `Defaults.YAML` and from the changes in the database. The server owner changes a profession with `/mclibs settings set MyProfessions professions.gem_miner.level.max 60`.
 
 5. Build with `gradle build` and put `build/libs/*.jar` into `plugins/`.
 

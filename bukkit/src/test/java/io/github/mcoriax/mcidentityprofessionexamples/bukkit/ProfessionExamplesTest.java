@@ -44,7 +44,8 @@ class ProfessionExamplesTest {
         for (Field constant : ExpAction.class.getFields()) {
             known.add((String) constant.get(null));
         }
-        ConfigurationSection professions = resource("settings.yml").getConfigurationSection("professions");
+        ConfigurationSection professions = YamlConfiguration.loadConfiguration(new java.io.StringReader(DefaultSettings.YAML))
+                .getConfigurationSection("professions");
 
         assertEquals(21, professions.getKeys(false).size());
         for (String code : professions.getKeys(false)) {

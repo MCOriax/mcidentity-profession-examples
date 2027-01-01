@@ -29,8 +29,8 @@ updated: 2027-01-01
 
 ## Versions and Environment
 
-- `project-version` 0.9.0, compiled against MCIdentityProfessions 0.1.0: `gradle.properties`.
-- MCLibs compiled against, 0.14.0: `bukkit/build.gradle`.
+- `project-version` 0.10.0, compiled against MCIdentityProfessions 0.1.0: `gradle.properties`.
+- MCLibs compiled against, 0.15.0: `bukkit/build.gradle`.
 
 ## Last Change
 

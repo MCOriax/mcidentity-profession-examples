@@ -10,6 +10,7 @@ updated: 2027-01-01
 
 ## 2027
 
+- 2027-01-01: [[2027-01-01-code-defaults|Setting Defaults in Code]]
 - 2027-01-01: [[2027-01-01-professions-add-on|Depend on MCIdentityProfessions]]
 
 ## 2026
