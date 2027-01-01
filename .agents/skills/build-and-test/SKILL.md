@@ -10,4 +10,4 @@ metadata:
 
 1. Export `GITHUB_ACTOR` and a `GITHUB_TOKEN` with `read:packages`: the build reads MCIdentityProfessions and MCIdentity from GitHub Packages. The version is `mcidentity-professions-version` in `gradle.properties`.
 2. Run `./gradlew build`. Gradle downloads its own JDK 25.
-3. Check that `build/libs/MCIdentityProfessionExamples-{version}.jar` holds `plugin.yml`, `settings.yml`, the LICENSE and the plugin class.
+3. Check that `build/libs/MCIdentityProfessionExamples-{version}.jar` holds `plugin.yml`, the LICENSE and the plugin class.
