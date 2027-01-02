@@ -5,7 +5,7 @@ api-version: '1.20'
 folia-supported: true
 author: MCOriax
 website: https://github.com/MCOriax/mcidentity-profession-examples
-description: 21 ready-made professions for MCIdentityProfessions on SpigotMC, PaperMC, and Folia
+description: Adds 21 ready-made professions to MCIdentityProfessions. It has no commands of its own; players view and wear the professions with /profession.
 
 # MCLibs holds the code MCEngine family plugins share. MCIdentityProfessions reads and stores
 # the professions. It must be 0.1.0 or newer and brings MCIdentity.
