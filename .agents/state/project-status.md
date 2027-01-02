@@ -3,13 +3,13 @@ name: Project Status
 description: Current state of the repository, with implemented capabilities, build and test health, and versions.
 tags:
   - agents/state
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Project Status
 
 > [!abstract] Snapshot
-> MCIdentityProfessionExamples is at version 0.9.0. It gives MCIdentityProfessions 21 professions. It has not been run on a live server.
+> MCIdentityProfessionExamples is at version 0.10.1. It gives MCIdentityProfessions 21 professions. It has not been run on a live server.
 
 ## Implemented Capabilities
 
@@ -29,10 +29,11 @@ updated: 2027-01-01
 
 ## Versions and Environment
 
-- `project-version` 0.10.0, compiled against MCIdentityProfessions 0.1.0: `gradle.properties`.
+- `project-version` 0.10.1, compiled against MCIdentityProfessions 0.1.0: `gradle.properties`.
 - MCLibs compiled against, 0.15.0: `bukkit/build.gradle`.
 
 ## Last Change
 
+- [[2027-01-02-plugin-description|Plugin Description]]
 - [[2027-01-01-professions-add-on|Depend on MCIdentityProfessions]]
 - 2026-12-28: [[2026-12-28-event-and-audit-log|Event and Audit Log]]
